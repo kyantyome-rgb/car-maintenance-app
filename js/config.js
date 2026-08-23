@@ -7,7 +7,7 @@
 self.CONFIG = {
   DEMO_MODE: false,
   API_BASE: 'https://script.google.com/macros/s/AKfycbzhEUyc-WxFu14qL3Sb5MK31gzEOwwXRPLqcsBGnt9wsJczOhoWPbo-7JZcZ7dzlBAZ/exec',
-  APP_TOKEN: 'SF012345678901472583690369258147',
+  APP_TOKEN: '-W0r6jf9kwX8H9FTUR65dOIKSd5KleGJ',
   GOOGLE_CLIENT_ID: '228351172126-ie0ldvpicto23nntr06oqnrfaft8t0vu.apps.googleusercontent.com',
   APP_NAME: 'MYCAR·CONSOLE'
 };
