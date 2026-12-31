@@ -17,7 +17,7 @@ window.Auth = (function () {
 
   async function init() {
     if (C.DEMO_MODE) {
-      state.user = { email: 'kyantyome@gmail.com', name: 'kyan', picture: '' };
+      state.user = { email: 'demo@example.com', name: 'デモ利用者', picture: '' };
       state.token = 'demo';
       state.exp = Date.now() + 3600e3;
       return;

@@ -1,8 +1,8 @@
 /* オフラインキャッシュ＋通知。シェルをプリキャッシュしつつ、同一オリジンはネット優先
    （最新コードを反映しつつ、オフライン時はキャッシュにフォールバック）。 */
-var CACHE = 'mycar-v11';
+var CACHE = 'mycar-v13';
 var SHELL = [
-  './', './index.html', './css/styles.css',
+  './', './index.html', './css/styles.css', './css/tokens.css',
   './js/config.js', './js/mock.js', './js/render.js', './js/api.js', './js/auth.js',
   './js/export.js', './js/notify.js', './js/app.js',
   './manifest.webmanifest', './icons/icon.svg', './icons/car.svg'

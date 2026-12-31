@@ -18,7 +18,7 @@
 <div class="scan"></div>
 <div class="app">
   <div class="topbar">
-    <div class="logo glitch" id="appName" data-t="MYCAR·CONSOLE">MYCAR·CONSOLE</div>
+    <h1 class="logo glitch" id="appName" data-t="MYCAR·CONSOLE">MYCAR·CONSOLE</h1>
     <div class="spacer"></div>
     <div class="live"><span class="dot"></span>SYNCED</div>
     <button class="gear" data-screen="settings" aria-label="設定">⚙️</button>
@@ -30,14 +30,14 @@
 </div>
 
 <nav class="nav">
-  <button data-screen="dashboard" class="active"><span class="i">📊</span>Dash</button>
+  <button data-screen="dashboard" class="active"><span class="i">📊</span>ホーム</button>
   <button data-screen="history"><span class="i">📋</span>履歴</button>
   <button class="fab" id="fab">＋</button>
   <button data-screen="refuel"><span class="i">⛽</span>給油</button>
   <button data-screen="cost"><span class="i">💴</span>維持費</button>
 </nav>
 
-<div class="modal-wrap" id="modalWrap">
+<div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-backdrop" id="modalBackdrop"></div>
   <div class="modal">
     <div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose">×</button></div>
@@ -46,6 +46,13 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- インストール案内バー（対応端末で表示） -->
+<div class="install-bar" id="installBar" hidden>
+  <span class="ib-text">📲 ホーム画面に追加するとアプリのように使えます</span>
+  <button type="button" class="btn primary ib-add" id="installBtn">追加</button>
+  <button type="button" class="ib-close" id="installClose" aria-label="閉じる">×</button>
+</div>
 
 <!-- ログイン画面（未サインイン時に表示） -->
 <div class="login-screen" id="loginScreen" hidden>

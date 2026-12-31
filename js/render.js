@@ -25,10 +25,11 @@ window.Render = (function () {
         '" x2="' + (44 + 43 * Math.cos(ang)).toFixed(1) + '" y2="' + (44 + 43 * Math.sin(ang)).toFixed(1) +
         '" stroke="rgba(94,236,255,.25)" stroke-width="1"/>';
     }
-    var valTxt = (a.unit === 'km' && Math.abs(a.value) >= 1000) ? (a.value / 1000).toFixed(1) + 'k' : a.value;
+    var abs = Math.abs(a.value); // 超過はマイナス値ではなく「超過」の文字で示す
+    var valTxt = (a.unit === 'km' && abs >= 1000) ? (abs / 1000).toFixed(1) + 'k' : abs;
     return '' +
       '<div class="gauge panel ' + st.cls + '" data-cat="' + esc(a.category) + '">' +
-        '<svg viewBox="0 0 88 88">' +
+        '<div class="dial"><svg viewBox="0 0 88 88">' +
           '<g transform="rotate(' + START + ' 44 44)">' +
             '<circle cx="44" cy="44" r="' + R + '" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + len + ' ' + C + '"/>' +
             '<circle cx="44" cy="44" r="' + R + '" fill="none" stroke="' + col + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + filled + ' ' + C + '" style="filter:drop-shadow(0 0 4px ' + col + ')">' +
@@ -36,9 +37,9 @@ window.Render = (function () {
             '</circle>' +
           '</g>' + ticks +
         '</svg>' +
-        '<div class="center"><div class="v">' + valTxt + '</div><div class="u">' + esc(a.unit) + '</div></div>' +
-        '<div class="label">' + esc(a.label) + '</div>' +
-        '<div class="status">' + st.label + '</div>' +
+        '<div class="center" aria-hidden="true">' + esc(a.icon || '🔧') + '</div></div>' +
+        '<div class="info"><div class="label">' + esc(a.label) + '</div>' +
+        '<div class="status">' + (a.status === 'over' ? valTxt + esc(a.unit) + ' ' : a.status === 'soon' ? '残り' + valTxt + esc(a.unit) + ' ' : '') + st.label + '</div></div>' +
       '</div>';
   }
 

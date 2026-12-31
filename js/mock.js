@@ -8,9 +8,9 @@
   var Y = new Date().getFullYear();
 
   var DB = {
-    user: { email: 'kyantyome@gmail.com', display_name: 'kyan', role: 'admin' },
+    user: { email: 'demo@example.com', display_name: 'デモ利用者', role: 'admin' },
     users: [
-      { email: 'kyantyome@gmail.com', display_name: 'kyan', role: 'admin' },
+      { email: 'demo@example.com', display_name: 'デモ利用者', role: 'admin' },
       { email: 'family@example.com', display_name: '配偶者', role: 'member' }
     ],
     categories: [
@@ -40,10 +40,10 @@
       { deadline_id: 'd1', vehicle_id: 'v1', type: '車検', due_date: '2027-05-01', note: '初度登録日から自動計算（新車3年・以降2年ごと）' }
     ],
     records: [
-      { record_id: 'm1', vehicle_id: 'v1', category: 'oil', date: '2025-11-20', odo: 28900, cost: 6600, place: 'オートバックス', note: '0W-20 化学合成', created_by: 'kyan' },
-      { record_id: 'm2', vehicle_id: 'v1', category: 'wash', date: '2026-05-10', odo: 33600, cost: 1200, place: 'コイン洗車', note: '', created_by: 'kyan' },
-      { record_id: 'm3', vehicle_id: 'v1', category: 'tire_rot', date: '2026-03-01', odo: 32500, cost: 0, place: '自宅', note: '前後入替', created_by: 'kyan' },
-      { record_id: 'm4', vehicle_id: 'v1', category: 'inspection', date: '2025-05-12', odo: 30100, cost: 102000, place: 'ディーラー', note: '車検（2年）', created_by: 'kyan' }
+      { record_id: 'm1', vehicle_id: 'v1', category: 'oil', date: '2025-11-20', odo: 28900, cost: 6600, place: 'オートバックス', note: '0W-20 化学合成', created_by: 'デモ利用者' },
+      { record_id: 'm2', vehicle_id: 'v1', category: 'wash', date: '2026-05-10', odo: 33600, cost: 1200, place: 'コイン洗車', note: '', created_by: 'デモ利用者' },
+      { record_id: 'm3', vehicle_id: 'v1', category: 'tire_rot', date: '2026-03-01', odo: 32500, cost: 0, place: '自宅', note: '前後入替', created_by: 'デモ利用者' },
+      { record_id: 'm4', vehicle_id: 'v1', category: 'inspection', date: '2025-05-12', odo: 30100, cost: 102000, place: 'ディーラー', note: '車検（2年）', created_by: 'デモ利用者' }
     ],
     refuelings: [
       { refuel_id: 'f1', vehicle_id: 'v1', date: '2026-05-18', station: 'ガソリンスタンドA', fuel_type: 'ハイオク', liters: 30.2, unit_price: 183, total: 5527, odo: 34000, full_tank: true, fuel_economy: 15.2 },
@@ -143,6 +143,10 @@
     ping: function () { return { pong: true }; },
     getUsers: function () { return DB.users; },
     getBootstrap: function () { return { user: DB.user, vehicles: DB.vehicles, categories: DB.categories }; },
+    getInit: function () {
+      var vid = DB.vehicles[0].vehicle_id;
+      return { user: DB.user, vehicles: DB.vehicles, categories: DB.categories, dashboard: handlers.getDashboard({ vehicle_id: vid }), dashboard_vehicle_id: vid };
+    },
     getVehicles: function () { return DB.vehicles; },
     getCategories: function () { return DB.categories; },
     getDashboard: function (p) {

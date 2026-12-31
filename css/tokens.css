@@ -1,0 +1,91 @@
+/*
+ * Design Tokens の唯一の正（Material Design 3 準拠）。
+ * 各アプリへは scripts/sync-tokens.mjs でコピーする。コピー先を直接編集しない。
+ * 値の根拠と使い方はプロジェクトルートの DESIGN.md。
+ * 換算: 1dp = 1px = 0.0625rem（ブラウザの文字拡大に追従させるため rem で持つ）
+ */
+:root {
+  /* ---- 間隔: M3 system spacing（space-100 = 8dp） ---- */
+  --space-0: 0;
+  --space-25: 0.125rem; /* 2 */
+  --space-50: 0.25rem; /* 4 */
+  --space-75: 0.375rem; /* 6 */
+  --space-100: 0.5rem; /* 8 */
+  --space-125: 0.625rem; /* 10 */
+  --space-150: 0.75rem; /* 12 */
+  --space-175: 0.875rem; /* 14 */
+  --space-200: 1rem; /* 16 */
+  --space-250: 1.25rem; /* 20 */
+  --space-300: 1.5rem; /* 24 */
+  --space-400: 2rem; /* 32 */
+  --space-450: 2.25rem; /* 36 */
+  --space-500: 2.5rem; /* 40 */
+  --space-600: 3rem; /* 48 */
+  --space-700: 3.5rem; /* 56 */
+  --space-800: 4rem; /* 64 */
+  --space-900: 4.5rem; /* 72 */
+
+  /* 画面端の余白。compact 16 / medium 以上 24 */
+  --space-page: var(--space-200);
+
+  /* ---- 角丸: M3 corner radius scale ---- */
+  --radius-none: 0;
+  --radius-xs: 0.25rem; /* 4 */
+  --radius-sm: 0.5rem; /* 8 */
+  --radius-md: 0.75rem; /* 12 */
+  --radius-lg: 1rem; /* 16 */
+  --radius-lg-plus: 1.25rem; /* 20 */
+  --radius-xl: 1.75rem; /* 28 */
+  --radius-xl-plus: 2rem; /* 32 */
+  --radius-xxl: 3rem; /* 48 */
+  --radius-full: 624.9375rem; /* 9999 */
+
+  /* ---- 文字: M3 type scale。font: var(--type-…) で使う ---- */
+  --font-plain: system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --type-display-lg: 400 3.5625rem/4rem var(--font-plain); /* 57/64 */
+  --type-display-md: 400 2.8125rem/3.25rem var(--font-plain); /* 45/52 */
+  --type-display-sm: 400 2.25rem/2.75rem var(--font-plain); /* 36/44 */
+  --type-headline-lg: 400 2rem/2.5rem var(--font-plain); /* 32/40 */
+  --type-headline-md: 400 1.75rem/2.25rem var(--font-plain); /* 28/36 */
+  --type-headline-sm: 400 1.5rem/2rem var(--font-plain); /* 24/32 */
+  --type-title-lg: 400 1.375rem/1.75rem var(--font-plain); /* 22/28 */
+  --type-title-md: 500 1rem/1.5rem var(--font-plain); /* 16/24 */
+  --type-title-sm: 500 0.875rem/1.25rem var(--font-plain); /* 14/20 */
+  --type-body-lg: 400 1rem/1.5rem var(--font-plain); /* 16/24 */
+  --type-body-md: 400 0.875rem/1.25rem var(--font-plain); /* 14/20 */
+  --type-body-sm: 400 0.75rem/1rem var(--font-plain); /* 12/16 */
+  --type-label-lg: 500 0.875rem/1.25rem var(--font-plain); /* 14/20 */
+  --type-label-md: 500 0.75rem/1rem var(--font-plain); /* 12/16 */
+  --type-label-sm: 500 0.6875rem/1rem var(--font-plain); /* 11/16 */
+  --weight-emphasized: 700; /* 見出し・選択中・主要数値の強調 */
+  --leading-prose: 1.75; /* 複数行の日本語本文（プロジェクト決定） */
+
+  /* ---- 部品のサイズ ---- */
+  --size-touch: 3rem; /* 48 最小タップ領域 */
+  --size-control: 3rem; /* 48 ボタン・選択肢（プロジェクト決定: 見た目=タップ領域） */
+  --size-field: 3.5rem; /* 56 入力欄 */
+  --size-bar: 4rem; /* 64 上部バー・下部ナビ */
+  --size-icon-sm: 1.25rem; /* 20 */
+  --size-icon: 1.5rem; /* 24 */
+  --size-icon-lg: 2.5rem; /* 40 */
+  --size-marker: 0.5rem; /* 8 凡例・状態の点 */
+  --size-chart: 15rem; /* 240 グラフの高さ */
+  --size-pane-narrow: 25.75rem; /* 412 ダイアログ・補助ペイン */
+  --size-pane-form: 37.5rem; /* 600 フォーム */
+  --size-pane: 52.5rem; /* 840 1ペインの本文 */
+  --size-pane-wide: 75rem; /* 1200 2ペイン */
+
+  /* ---- 線・影 ---- */
+  --border-thin: 1px;
+  --border-thick: 2px;
+  --border-accent: 4px;
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.12), 0 1px 3px 1px rgb(0 0 0 / 0.06);
+  --elevation-3: 0 4px 8px 3px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.2);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --space-page: var(--space-300);
+  }
+}

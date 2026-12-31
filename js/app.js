@@ -47,7 +47,7 @@ var App = (function () {
     bar.innerHTML =
       '<div class="pic"><img src="icons/car.svg" alt="car"></div>' +
       '<div class="meta"><div class="name">' + R.esc(v.name) + '</div>' +
-        '<div class="sub">' + R.esc([v.maker, v.model, v.year].filter(Boolean).join(' ')) + (v.plate ? ' · ' + R.esc(v.plate) : '') + '</div></div>' +
+        '<div class="sub"><span>' + R.esc([v.maker, v.model, v.year].filter(Boolean).join(' ')) + '</span>' + (v.plate ? '<span>' + R.esc(v.plate) + '</span>' : '') + '</div></div>' +
       '<div class="odo"><div class="num">' + R.num(v.current_odo) + '</div><div class="lbl">TOTAL km</div></div>' +
       (Store.vehicles().length > 1 ? '<div class="chev">▾</div>' : '');
     bar.onclick = Store.vehicles().length > 1 ? openVehiclePicker : null;
@@ -107,15 +107,19 @@ var App = (function () {
 
     var html = '';
     // gauges
+    html += '<div class="cols"><div class="col-a"><section class="s-maint">';
     html += secAction('MAINTENANCE', '設定', 'gotoAlerts');
     html += topAlerts.length ? '<div class="gauges">' + topAlerts.map(R.gauge).join('') + '</div>'
       : '<div class="panel pad muted tappable" id="setupAlerts">メンテ項目が未設定です。タップして追加できます。</div>';
 
     // annual cost
+    html += '</section>';
+    var costHtml = html.length;
+    html += '<section class="s-cost">';
     html += secYear('ANNUAL COST', ann.year);
     html += '<div class="cost panel">' +
       '<div class="cost-top"><div class="donut"><svg viewBox="0 0 128 128">' + R.donut(ann.breakdown, ann.total) + '</svg>' +
-        '<div class="ctr"><div class="cap">TOTAL / YEAR</div><div class="big"><small>¥</small><span id="annTotal">0</span></div></div></div>' +
+        '<div class="ctr"><div class="cap">年間合計</div><div class="big"><small>¥</small><span id="annTotal">0</span></div></div></div>' +
         '<div class="legend">' + R.legend(ann.breakdown) + '</div></div>' +
       '<div class="cost-foot">' +
         kpi('月平均', R.yen(ann.monthly_avg)) +
@@ -124,6 +128,8 @@ var App = (function () {
       '</div>' + trend(ann.trend) + '</div>';
 
     // this month
+    var costBlock = html.slice(costHtml); html = html.slice(0, costHtml);
+    html += '</section><section class="s-month">';
     html += sec('THIS MONTH');
     html += '<div class="tiles">' +
       tile('⛽ 平均燃費', (d.recent_economy ? d.recent_economy : '—') + '<small> km/L</small>') +
@@ -131,6 +137,7 @@ var App = (function () {
       '</div>';
 
     // alerts + deadlines
+    html += '</section><section class="s-alerts">';
     html += sec('ALERTS & DEADLINES');
     html += '<div class="alerts">';
     (d.deadlines || []).forEach(function (dl) {
@@ -140,15 +147,16 @@ var App = (function () {
     });
     restAlerts.forEach(function (a) {
       var st = R.STATUS[a.status];
-      html += alertRow(a.icon, a.label, a.last_done_date ? '前回 ' + a.last_done_date : '', (a.value) + ' ' + a.unit, a.status === 'over' ? 'crit' : a.status === 'soon' ? 'warn' : 'ok', st.label);
+      html += alertRow(a.icon, a.label, a.last_done_date ? '前回 ' + a.last_done_date : '', Math.abs(a.value) + ' ' + a.unit, a.status === 'over' ? 'crit' : a.status === 'soon' ? 'warn' : 'ok', st.label);
     });
     if (!restAlerts.length && !(d.deadlines || []).length) html += '<div class="panel pad muted">直近の通知はありません。</div>';
     html += '</div>';
 
     // news（プレースホルダーを先に出し、後から非同期で差し込む）
+    html += '</section></div><div class="col-b">' + costBlock + '</section><section class="s-news">';
     html += sec((Store.current().model || '車種') + ' NEWS');
     html += '<div class="news" id="newsBox"><div class="panel pad muted">読み込み中…</div></div>';
-    html += '<div class="foot">⚠ ニュースはAI生成のため正確性は保証されません</div>';
+    html += '<div class="foot">⚠ ニュースはAI生成のため正確性は保証されません</div></section></div></div>';
 
     screenEl.innerHTML = html;
     var t = el('annTotal'); if (t) R.countUp(t, ann.total);
@@ -246,7 +254,7 @@ var App = (function () {
     var html = secYear('年間維持費', costYear, true);
     html += '<div class="cost panel">' +
       '<div class="cost-top"><div class="donut"><svg viewBox="0 0 128 128">' + R.donut(ann.breakdown, ann.total) + '</svg>' +
-        '<div class="ctr"><div class="cap">TOTAL / YEAR</div><div class="big"><small>¥</small><span id="annTotal2">0</span></div></div></div>' +
+        '<div class="ctr"><div class="cap">年間合計</div><div class="big"><small>¥</small><span id="annTotal2">0</span></div></div></div>' +
         '<div class="legend">' + R.legend(ann.breakdown) + '</div></div>' +
       '<div class="cost-foot">' + kpi('月平均', R.yen(ann.monthly_avg)) +
         kpi('前年比', ann.yoy_pct == null ? '—' : (ann.yoy_pct <= 0 ? '▼ ' : '▲ ') + Math.abs(ann.yoy_pct) + '%', ann.yoy_pct == null ? '' : (ann.yoy_pct <= 0 ? 'up' : 'dn')) +
@@ -759,17 +767,51 @@ var App = (function () {
       '<div class="a-main"><div class="a-ttl">' + R.esc(ttl) + '</div>' + (sub ? '<div class="a-sub">' + R.esc(sub) + '</div>' : '') + '</div>' +
       '<div class="a-right"><div class="big">' + R.esc(right) + '</div>' + (smallRight ? '<div class="small">' + R.esc(smallRight) + '</div>' : '') + '</div></div>';
   }
-  function emptyVehicle() { return '<div class="panel pad center"><div style="font-size:40px">🚙</div><p>まず車両を登録しましょう</p><button class="btn primary" id="firstVehicle">＋ 車両を追加</button></div>'; }
+  function emptyVehicle() { return '<div class="panel pad center"><div class="empty-ico">🚙</div><p>まず車両を登録しましょう</p><button class="btn primary" id="firstVehicle">＋ 車両を追加</button></div>'; }
   function bindEmpty() { var b = el('firstVehicle'); if (b) b.onclick = function () { openVehicleForm(); }; }
 
   /* ---------- 起動 ---------- */
   /* ---------- ログイン ---------- */
+  function isInAppBrowser() {
+    var ua = navigator.userAgent || '';
+    // LINE / Facebook / Instagram / Twitter(X) / WeChat / Android WebView など
+    return /\bLine\//i.test(ua) || /FBAN|FBAV|Instagram|Twitter|MicroMessenger|KAKAOTALK/i.test(ua) || /; wv\)/i.test(ua);
+  }
+
   function showLogin(note) {
     var ls = el('loginScreen');
     ls.hidden = false; ls.style.display = '';   // CSSの display:grid を使う
     document.body.classList.add('logged-out');
-    var n = el('loginNote');
-    if (n) n.textContent = note || '';
+
+    if (isInAppBrowser()) {
+      // アプリ内ブラウザではGoogleログイン不可（disallowed_useragent）→ 外部ブラウザへ誘導
+      var isAndroid = /Android/i.test(navigator.userAgent);
+      var intentUrl = 'intent://' + location.host + location.pathname +
+        '#Intent;scheme=https;package=com.android.chrome;end';
+      var n = el('loginNote');
+      if (n) {
+        n.innerHTML =
+          '<div class="login-warn">⚠ アプリ内ブラウザ（LINE等）ではGoogleログインできません。<br>' +
+          'Chrome / Safari で開いてください。</div>' +
+          '<div class="login-actions">' +
+            '<button type="button" class="btn ghost" id="copyUrlBtn">URLをコピー</button>' +
+            (isAndroid ? '<a class="btn primary" href="' + intentUrl + '">Chromeで開く</a>' : '') +
+          '</div>';
+        var cp = el('copyUrlBtn');
+        if (cp) cp.onclick = function () {
+          var url = location.href;
+          if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('URLをコピーしました'); },
+            function () { prompt('このURLをブラウザに貼り付けてください', url); });
+          else prompt('このURLをブラウザに貼り付けてください', url);
+        };
+      }
+      // アプリ内ブラウザではGISボタンを描画しても弾かれるため非表示
+      el('gbtn').innerHTML = '';
+      return;
+    }
+
+    var nn = el('loginNote');
+    if (nn) nn.textContent = note || '';
     Auth.renderButton(el('gbtn'));
   }
   function hideLogin() {
